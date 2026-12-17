@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""서울 동작구·양천구 현재 날씨를 텔레그램으로 보내는 봇.
+"""서울 동작구·경기 광명시 광명로 현재 날씨를 텔레그램으로 보내는 봇.
 
 Open-Meteo API(무료, API 키 불필요)로 현재 기온·체감온도·습도·강수량·날씨코드·풍속을
 조회해 텔레그램 sendMessage 로 전송한다. 표준 라이브러리만 사용한다.
@@ -17,10 +17,10 @@ from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
 
-# 동작구청, 양천구청 좌표
+# 동작구청, 광명시 광명로 좌표
 LOCATIONS = [
     ("서울 동작구", 37.5124, 126.9393),
-    ("서울 양천구", 37.5169, 126.8664),
+    ("경기 광명시 광명로", 37.4462, 126.8464),
 ]
 
 CURRENT_FIELDS = ",".join(
@@ -102,7 +102,7 @@ def fetch_current(name, latitude, longitude):
 def build_message(rows, now=None):
     """텔레그램으로 보낼 메시지 본문을 만든다."""
     now = now or datetime.now(KST)
-    lines = ["🌤️ 서울 날씨 (%s)" % now.strftime("%Y-%m-%d %H:%M"), ""]
+    lines = ["🌤️ 현재 날씨 (%s)" % now.strftime("%Y-%m-%d %H:%M"), ""]
     for row in rows:
         lines.append("📍 %s" % row["name"])
         lines.append(
